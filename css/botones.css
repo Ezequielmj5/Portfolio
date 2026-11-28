@@ -1,0 +1,99 @@
+/* ==========================================================================
+   BOTONES
+   .btn es la base; se combina con una clase de color (.btn-green, .btn-purple,
+   .btn-blackest__green, .btn-second-purple) y, si hace falta, una de tamaño
+   (.btn--lg, .btn--xl).
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--size-sm) var(--size-button);
+    border: 1px solid transparent;
+    gap: var(--size-xxs);
+
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.07rem;
+    color: var(--color-dark);
+    transition: background-color 300ms, color 300ms, border-color 300ms, box-shadow 300ms, transform 300ms;
+
+    &:active {
+        transform: scale(.97);
+    }
+
+    /* La flecha se desliza al pasar el cursor */
+    & i {
+        transition: transform 300ms;
+    }
+
+    &:hover i[class*="right"] {
+        transform: translateX(.3rem);
+    }
+
+    &.btn--lg {
+        font-size: 1.5rem;
+    }
+
+    &.btn--xl {
+        padding: 1.25rem 2.5rem;
+        font-size: clamp(1.5rem, 3vw, 1.875rem);
+    }
+
+    &.btn-purple {
+        background-color: var(--color-surface);
+        border: 1px solid var(--secondary-purple);
+        color: white;
+
+        &:hover {
+            background-color: var(--secondary-purple);
+        }
+    }
+
+    &.btn-green {
+        background-color: var(--primary-green);
+        box-shadow: 0 0 22px var(--glow-green);
+
+        &:hover {
+            background-color: white;
+            box-shadow: 0 0 28px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    &.btn-blackest__green {
+        background-color: var(--color-dark);
+        color: var(--primary-green);
+        border: 2px solid var(--primary-green);
+        box-shadow: 0 0 20px rgba(198, 255, 51, 0.25);
+
+        &:hover {
+            background-color: var(--primary-green);
+            color: var(--color-dark);
+        }
+    }
+
+    &.btn-second-purple {
+        background-color: var(--secondary-purple);
+        border: 2px solid var(--secondary-purple);
+        color: white;
+        box-shadow: 0 0 25px rgba(125, 57, 235, 0.4);
+
+        &:hover {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+            color: black;
+        }
+    }
+}
+
+/* Celular y tablet: los botones grandes bajan un punto de tamaño */
+@media (max-width: 900px) {
+    .btn.btn--lg {
+        font-size: 1.25rem;
+    }
+}

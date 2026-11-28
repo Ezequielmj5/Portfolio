@@ -1,0 +1,121 @@
+/* ==========================================================================
+   PROCESO
+   Los cuatro pasos numerados y la barra "Stage lifecycle" de debajo.
+   ========================================================================== */
+
+/* Proceso: los números salen de un contador CSS sobre la lista <ol>. */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--size-sm);
+    counter-reset: step;
+}
+
+.step {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: var(--size-sm);
+    padding: var(--size-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    counter-increment: step;
+    transition: border-color 300ms, transform 300ms;
+
+    &:nth-child(even) {
+        --accent: var(--secondary-purple);
+    }
+
+    &:last-child {
+        --accent: white;
+    }
+
+    &:hover {
+        border-color: var(--accent);
+        transform: translateY(-.375rem);
+    }
+
+    & > p:not(.step__phase) {
+        font-size: .9375rem;
+        color: var(--color-muted);
+    }
+}
+
+.step__phase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--size-xs);
+    border-bottom: 1px solid var(--color-border);
+    font: var(--font-mono);
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--color-dim);
+
+    /* Cuadradito de color a la derecha */
+    &::after {
+        content: "";
+        width: .625rem;
+        height: .625rem;
+        background-color: var(--accent);
+    }
+}
+
+/* El número grande va entre la fase y el título */
+.step h3::before {
+    content: "0" counter(step);
+    display: block;
+    margin-bottom: var(--size-xs);
+    font-size: 3.75rem;
+    line-height: 1;
+    color: var(--accent);
+    opacity: .85;
+    transition: opacity 300ms;
+}
+
+.step:hover h3::before {
+    opacity: 1;
+}
+
+.step__foot {
+    padding-top: var(--size-sm);
+    border-top: 1px dashed var(--color-border);
+    color: var(--accent);
+}
+
+.pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-sm);
+    padding: 1.25rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+
+    & strong {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--size-xs);
+        font: var(--font-mono);
+        text-transform: uppercase;
+    }
+
+    & i {
+        font-size: 1.25rem;
+        color: var(--primary-green);
+    }
+}
+
+/* Pantallas medianas: 2 columnas */
+@media (max-width: 1180px) {
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Celular: una sola columna */
+@media (max-width: 560px) {
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}

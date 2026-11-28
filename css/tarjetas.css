@@ -1,0 +1,156 @@
+/* ==========================================================================
+   TARJETAS
+   .card se usa en Servicios y en Trabajo (con .card--project).
+   .card--violet cambia el color de acento de verde a violeta.
+   ========================================================================== */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-xs);
+    height: 100%;
+    padding-bottom: var(--size-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: border-color 300ms, transform 300ms, box-shadow 300ms;
+
+    &.card--violet {
+        --accent: var(--secondary-purple);
+        --accent-glow: var(--glow-purple);
+    }
+
+    &:hover {
+        border-color: var(--accent);
+        transform: translateY(-.375rem);
+        box-shadow: 0 12px 34px var(--accent-glow);
+    }
+
+    /* Todo menos la imagen lleva margen lateral: así no hace falta un <div> interior */
+    & > :not(figure) {
+        margin-inline: var(--size-md);
+    }
+
+    & > p {
+        font-size: .9375rem;
+        color: var(--color-muted);
+    }
+
+    & h3 {
+        transition: color 300ms;
+    }
+
+    &:hover h3 {
+        color: var(--accent);
+    }
+}
+
+.card__media {
+    position: relative;
+    margin-bottom: var(--size-sm);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+
+    & img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform 600ms;
+    }
+
+    &.card__media--wide img {
+        aspect-ratio: 16 / 9;
+    }
+
+    /* Velo violeta que desaparece al pasar el cursor */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(125, 57, 235, 0.3);
+        mix-blend-mode: multiply;
+        transition: opacity 400ms;
+        pointer-events: none;
+    }
+
+    & figcaption {
+        position: absolute;
+        top: var(--size-xs);
+        left: var(--size-xs);
+        z-index: 1;
+        padding: .125rem .5rem;
+        background-color: rgba(0, 0, 0, 0.85);
+        border: 1px solid var(--accent);
+        font: var(--font-mono);
+        font-size: .6875rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--primary-green);
+    }
+}
+
+.card:hover .card__media img {
+    transform: scale(1.06);
+}
+
+.card:hover .card__media::after {
+    opacity: 0;
+}
+
+.card__kicker {
+    font: var(--font-mono) !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    /* El texto pequeño lleva el otro color de la marca */
+    color: var(--secondary-purple) !important;
+}
+
+.card--violet .card__kicker {
+    color: var(--primary-green) !important;
+}
+
+.card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-xs);
+
+    & time {
+        font: var(--font-mono);
+        text-transform: uppercase;
+        color: var(--primary-green);
+    }
+}
+
+.card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-xs);
+    margin-top: auto;
+    padding-top: var(--size-sm);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-dim);
+    transition: color 300ms;
+
+    & small {
+        color: inherit;
+    }
+}
+
+.card:hover .card__foot {
+    color: var(--accent);
+}
+
+.card--project {
+    gap: var(--size-sm);
+
+    & > p:not(.card__meta) {
+        font-size: 1rem;
+    }
+
+    & h3 {
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+    }
+}

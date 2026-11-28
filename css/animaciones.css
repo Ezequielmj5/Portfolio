@@ -1,0 +1,75 @@
+/* ==========================================================================
+   ANIMACIONES
+   Los @keyframes que usan las demás hojas, la aparición al hacer scroll
+   y la regla que apaga todo para quien desactivó las animaciones.
+   No hay JavaScript: todo es CSS.
+   ========================================================================== */
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+        transform: scale(.8);
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(198, 255, 51, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 0 1.25rem rgba(198, 255, 51, 0);
+    }
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(.375rem);
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate(3rem, 2rem) scale(1.15);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+}
+
+/* Entrada al hacer scroll, solo con CSS: la animación avanza según cuánto ha entrado
+   el elemento en pantalla (animation-timeline: view()).
+   Los navegadores que aún no lo soportan saltan este bloque y muestran todo normal. */
+@supports (animation-timeline: view()) {
+    .section__header,
+    .grid > li,
+    .step,
+    .pipeline,
+    .quote,
+    .about__photo,
+    .about__text,
+    .section__more,
+    .contact > * {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+    }
+}
+
+/* Quien desactivó las animaciones en su sistema no las ve. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

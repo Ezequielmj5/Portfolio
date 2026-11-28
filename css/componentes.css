@@ -1,0 +1,126 @@
+/* ==========================================================================
+   COMPONENTES
+   Piezas pequeñas que se repiten en varias secciones:
+   .tag (etiqueta "[ SECCIÓN 01 ]"), .chip, .link y .frame (marco de foto).
+   ========================================================================== */
+
+/* Etiqueta tipo "[ SECCIÓN 01 ]" */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--size-xxs);
+    justify-self: start;
+    padding: .25rem .75rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--primary-green);
+    font: var(--font-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--primary-green);
+
+    &.tag--violet {
+        border-color: var(--secondary-purple);
+    }
+
+    /* Punto que late */
+    &.tag--dot::before {
+        content: "";
+        flex: 0 0 auto;
+        width: .5rem;
+        height: .5rem;
+        border-radius: 50%;
+        background-color: var(--primary-green);
+        animation: pulse 1.6s ease-in-out infinite;
+    }
+}
+
+.chip {
+    padding: .25rem .625rem;
+    background-color: var(--primary-green);
+    color: var(--color-dark);
+    font: var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+
+    &.chip--violet {
+        background-color: var(--secondary-purple);
+        color: white;
+    }
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--size-xxs);
+    font: var(--font-link);
+    color: var(--accent);
+    transition: color 200ms;
+
+    &:hover {
+        color: white;
+    }
+
+    & i {
+        transition: transform 300ms;
+    }
+
+    &:hover i {
+        transform: translateX(.3rem);
+    }
+
+    &.link--display {
+        font: 400 1.5rem/1.1 "Bebas Neue", sans-serif;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+}
+
+/* Marco con borde violeta para la imagen del hero y la del estudio */
+.frame {
+    position: relative;
+    padding: var(--size-xs);
+    background-color: var(--color-surface);
+    border: 2px solid var(--secondary-purple);
+    box-shadow: 0 0 40px rgba(125, 57, 235, 0.25);
+    overflow: hidden;
+
+    & img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform 700ms;
+    }
+
+    &:hover img {
+        transform: scale(1.05);
+    }
+
+    & figcaption {
+        position: absolute;
+        inset: var(--size-xs);
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: var(--size-xs);
+        /* Degradado encima de la foto para que el texto se lea */
+        background: linear-gradient(to top right, rgba(125, 57, 235, 0.4), transparent 50%, rgba(198, 255, 51, 0.18)),
+                    linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 55%);
+        pointer-events: none;
+    }
+}
+
+.frame__label {
+    justify-self: start;
+    padding: .25rem .625rem;
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--primary-green);
+    font-weight: 600;
+    color: var(--primary-green);
+
+    &.frame__label--violet {
+        grid-row: 3;
+        justify-self: end;
+        background-color: var(--secondary-purple);
+        border-color: white;
+        color: white;
+    }
+}

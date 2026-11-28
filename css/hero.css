@@ -1,0 +1,159 @@
+/* ==========================================================================
+   HERO
+   Primera pantalla: texto a la izquierda, imagen enmarcada a la derecha
+   y la flecha para seguir bajando.
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: var(--size-lg);
+    padding: clamp(3rem, 7vw, 6rem) var(--gutter) var(--size-lg);
+    background: linear-gradient(to bottom, var(--color-bg-alt), var(--color-bg) 60%);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+
+    /* Manchas de luz de fondo */
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    &::before {
+        top: -10rem;
+        left: -10rem;
+        width: 24rem;
+        height: 24rem;
+        background-color: rgba(125, 57, 235, 0.2);
+        filter: blur(140px);
+    }
+
+    &::after {
+        top: 40%;
+        right: -10rem;
+        width: 30rem;
+        height: 30rem;
+        background-color: rgba(198, 255, 51, 0.1);
+        filter: blur(160px);
+        animation-delay: -7s;
+    }
+
+    & > * {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.hero__copy {
+    display: grid;
+    gap: var(--size-md);
+    justify-items: start;
+}
+
+.hero__lead {
+    max-width: 42rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--color-muted);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-sm);
+}
+
+.hero__meta {
+    font: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+
+    & strong {
+        font: inherit;
+        font-weight: 700;
+        color: var(--primary-green);
+    }
+}
+
+.hero__reel-title {
+    display: grid;
+    justify-items: center;
+    gap: var(--size-xs);
+    place-self: center;
+    padding: 1.25rem;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(198, 255, 51, 0.8);
+    font: 400 clamp(1.125rem, 1.8vw, 1.5rem)/1.1 "Bebas Neue", sans-serif;
+    letter-spacing: .12em;
+    text-align: center;
+    text-transform: uppercase;
+
+    & i {
+        display: grid;
+        place-items: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        background-color: var(--primary-green);
+        color: var(--color-dark);
+        font-size: 1.75rem;
+        box-shadow: 0 0 20px rgba(198, 255, 51, 0.7);
+        animation: pulse-ring 2s ease-out infinite;
+    }
+}
+
+.hero__scroll {
+    grid-column: 1 / -1;
+    display: grid;
+    justify-items: center;
+    justify-self: center;
+    gap: .25rem;
+    font: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+    transition: color 200ms;
+
+    &:hover {
+        color: var(--primary-green);
+    }
+
+    & i {
+        font-size: 1.25rem;
+        color: var(--primary-green);
+        animation: bounce 1.4s ease-in-out infinite;
+    }
+}
+
+/* Entrada del hero al cargar la página (no depende del scroll). */
+.hero__copy > *,
+.hero__reel {
+    animation: rise 700ms cubic-bezier(.2, .7, .2, 1) backwards;
+}
+
+.hero__copy > :nth-child(2) { animation-delay: 90ms; }
+.hero__copy > :nth-child(3) { animation-delay: 180ms; }
+.hero__copy > :nth-child(4) { animation-delay: 270ms; }
+.hero__copy > :nth-child(5) { animation-delay: 360ms; }
+.hero__reel { animation-delay: 300ms; }
+
+/* Celular y tablet: una sola columna, la imagen baja debajo del texto */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: var(--size-md);
+    }
+
+    .hero__actions .btn {
+        flex: 1 1 100%;
+    }
+}

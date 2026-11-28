@@ -1,0 +1,112 @@
+/* ==========================================================================
+   FOOTER
+   Marca y descripción, mapa del sitio, copyright y "volver arriba".
+   ========================================================================== */
+
+.footer {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--size-lg) var(--size-md);
+    padding: var(--size-lg) var(--gutter) var(--size-md);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-dim);
+}
+
+.footer__brand {
+    display: grid;
+    gap: var(--size-sm);
+    justify-items: start;
+
+    & img {
+        width: 9rem;
+    }
+
+    & p {
+        max-width: 24rem;
+        font-size: .875rem;
+    }
+
+    & .footer__locations {
+        font: var(--font-mono);
+        font-weight: 400;
+    }
+
+    & strong {
+        display: block;
+        font: inherit;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--primary-green);
+    }
+}
+
+.footer__nav {
+    & h2 {
+        margin-bottom: var(--size-sm);
+        font-size: 1.25rem;
+        color: var(--color-text);
+    }
+
+    /* Numeración 01 //, 02 // … generada con un contador */
+    & ol {
+        display: grid;
+        gap: var(--size-xxs);
+        counter-reset: route;
+    }
+
+    & li {
+        font: var(--font-mono);
+        font-weight: 400;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        counter-increment: route;
+    }
+
+    & li::before {
+        content: "0" counter(route) " // ";
+    }
+
+    & a {
+        transition: color 200ms;
+    }
+
+    & a:hover {
+        color: var(--primary-green);
+    }
+}
+
+.footer__legal,
+.footer__top {
+    padding-top: var(--size-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer__top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--size-xxs);
+    font: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: color 200ms;
+
+    &:hover {
+        color: var(--primary-green);
+    }
+}
+
+/* Celular y tablet: todo en una columna */
+@media (max-width: 900px) {
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__top {
+        justify-content: flex-start;
+        padding-top: 0;
+        border-top: 0;
+    }
+}

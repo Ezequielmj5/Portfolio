@@ -1,0 +1,131 @@
+/* ==========================================================================
+   HEADER
+   Barra superior: logo, menú, indicador "Live stage" y botón de contacto.
+   ========================================================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: var(--size-md);
+    min-height: 5rem;
+    padding: var(--size-xs) var(--gutter);
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header__brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.header__logo {
+    width: clamp(7.5rem, 14vw, 10rem);
+    max-width: none;
+}
+
+.header__nav {
+    margin-inline: auto;
+}
+
+.header__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--size-md);
+}
+
+.menu__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    font: var(--font-mono);
+    font-size: .8125rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-muted);
+    transition: color 200ms;
+
+    &:hover {
+        color: var(--primary-green);
+    }
+}
+
+.header__status {
+    padding: .375rem .625rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: .25rem;
+    font: var(--font-mono);
+    font-weight: 400;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-dim);
+
+    & strong {
+        font: inherit;
+        font-weight: 700;
+        color: var(--primary-green);
+    }
+}
+
+.header__cta {
+    padding: var(--size-xs) 1.25rem;
+    white-space: nowrap;
+}
+
+/* Pantallas medianas: se quita el indicador "Live stage" para que quepa el menú */
+@media (max-width: 1180px) {
+    .header__status {
+        display: none;
+    }
+
+    .header__menu {
+        gap: var(--size-sm);
+    }
+}
+
+/* Celular y tablet: logo y botón arriba; los enlaces del menú pasan a una fila debajo.
+   No hay menú desplegable porque necesitaría JavaScript. */
+@media (max-width: 900px) {
+    /* El header ocupa dos filas: se deja de fijar para no tapar media pantalla. */
+    .header {
+        position: static;
+        flex-wrap: wrap;
+        gap: var(--size-xs);
+    }
+
+    html {
+        scroll-padding-top: var(--size-sm);
+    }
+
+    .header__cta {
+        order: 2;
+        margin-left: auto;
+        font-size: 1.0625rem;
+    }
+
+    .header__nav {
+        order: 3;
+        flex-basis: 100%;
+        margin: 0;
+        padding-top: var(--size-xxs);
+        border-top: 1px solid var(--color-border);
+    }
+
+    /* Los enlaces se reparten en las filas que hagan falta. */
+    .header__menu {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 var(--size-sm);
+    }
+
+    .menu__link {
+        padding: var(--size-xxs) 0;
+        font-size: .75rem;
+    }
+}

@@ -1,0 +1,79 @@
+/* ==========================================================================
+   TESTIMONIOS
+   La cita destacada: cabecera con estrellas, texto y autor.
+   ========================================================================== */
+
+.quote {
+    display: grid;
+    gap: var(--size-md);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background-color: var(--color-surface);
+    border: 2px solid var(--secondary-purple);
+    box-shadow: 0 0 40px rgba(125, 57, 235, 0.2);
+}
+
+.quote__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-xs);
+    padding-bottom: var(--size-sm);
+    border-bottom: 1px solid var(--color-border);
+
+    & small {
+        font-weight: 600;
+        color: var(--primary-green);
+    }
+
+    & b {
+        letter-spacing: .1em;
+    }
+}
+
+.quote blockquote {
+    /* Comilla gigante decorativa */
+    &::before {
+        content: "\201C";
+        display: block;
+        height: 3rem;
+        font: 400 5rem/1 "Bebas Neue", sans-serif;
+        color: var(--secondary-purple);
+    }
+
+    & p {
+        font: 400 clamp(1.5rem, 3.2vw, 2.25rem)/1.25 "Bebas Neue", sans-serif;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+        text-wrap: pretty;
+    }
+}
+
+.quote figcaption {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 var(--size-sm);
+    padding-top: var(--size-md);
+    border-top: 1px solid var(--color-border);
+
+    & img {
+        grid-row: span 2;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        border: 2px solid var(--primary-green);
+        object-fit: cover;
+    }
+
+    & cite {
+        align-self: end;
+        font: 400 1.5rem/1.1 "Bebas Neue", sans-serif;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    & small {
+        align-self: start;
+    }
+}

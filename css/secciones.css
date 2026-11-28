@@ -1,0 +1,102 @@
+/* ==========================================================================
+   SECCIONES
+   Lo que comparten todas las secciones: el contenedor .section, su cabecera
+   (.section__header), el botón de "ver más" y las rejillas (.grid).
+   ========================================================================== */
+
+.section {
+    display: grid;
+    gap: var(--size-lg);
+    padding: clamp(3.5rem, 7vw, 6rem) var(--gutter);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section--alt {
+    background-color: var(--color-bg-alt);
+}
+
+/* Sección más angosta (testimonios) */
+.section--narrow {
+    --size-canvas: 64rem;
+}
+
+.section__header {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) auto;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--size-xs) var(--size-md);
+    padding-bottom: var(--size-md);
+    border-bottom: 1px solid var(--color-border);
+
+    & > * {
+        grid-column: 1;
+    }
+
+    & > p:not(.tag) {
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
+        color: var(--color-muted);
+    }
+}
+
+.section__note {
+    grid-column: 2;
+    grid-row: 3;
+    padding: .375rem .75rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+
+.section__more {
+    display: flex;
+    justify-content: center;
+}
+
+/* Rejillas que se adaptan solas: tantas columnas como quepan. */
+.grid {
+    display: grid;
+    gap: var(--size-md);
+
+    &.grid--four {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    &.grid--two {
+        grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+    }
+}
+
+/* Pantallas medianas: las rejillas de 4 pasan a 2 columnas para que no quede una tarjeta suelta */
+@media (max-width: 1180px) {
+    .grid.grid--four {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Celular y tablet: la nota técnica baja debajo del texto */
+@media (max-width: 900px) {
+    .section {
+        gap: var(--size-md);
+    }
+
+    .section__header {
+        grid-template-columns: 1fr;
+    }
+
+    .section__note {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+    }
+
+    .section__more .btn {
+        flex: 1 1 100%;
+    }
+}
+
+/* Celular: una sola columna */
+@media (max-width: 560px) {
+    .grid.grid--four {
+        grid-template-columns: 1fr;
+    }
+}
