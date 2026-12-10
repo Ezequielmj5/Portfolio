@@ -3,12 +3,10 @@
    Los cuatro pasos numerados y la barra "Stage lifecycle" de debajo.
    ========================================================================== */
 
-/* Proceso: los números salen de un contador CSS sobre la lista <ol>. */
 .steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--size-sm);
-    counter-reset: step;
 }
 
 .step {
@@ -18,9 +16,8 @@
     padding: var(--size-md);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    counter-increment: step;
-    transition: border-color 300ms, transform 300ms;
 
+    /* Los pasos pares cambian de color, y el último va en blanco */
     &:nth-child(even) {
         --accent: var(--secondary-purple);
     }
@@ -29,13 +26,8 @@
         --accent: white;
     }
 
-    &:hover {
-        border-color: var(--accent);
-        transform: translateY(-.375rem);
-    }
-
-    & > p:not(.step__phase) {
-        font-size: .9375rem;
+    > p:not(.step__phase):not(.step__number) {
+        font-size: 0.9375rem;
         color: var(--color-muted);
     }
 }
@@ -50,30 +42,12 @@
     font-weight: 400;
     text-transform: uppercase;
     color: var(--color-dim);
-
-    /* Cuadradito de color a la derecha */
-    &::after {
-        content: "";
-        width: .625rem;
-        height: .625rem;
-        background-color: var(--accent);
-    }
 }
 
 /* El número grande va entre la fase y el título */
-.step h3::before {
-    content: "0" counter(step);
-    display: block;
-    margin-bottom: var(--size-xs);
-    font-size: 3.75rem;
-    line-height: 1;
+.step__number {
+    font: 400 3.75rem/1 "Bebas Neue", sans-serif;
     color: var(--accent);
-    opacity: .85;
-    transition: opacity 300ms;
-}
-
-.step:hover h3::before {
-    opacity: 1;
 }
 
 .step__foot {
@@ -92,7 +66,7 @@
     background-color: var(--color-bg);
     border: 1px solid var(--color-border);
 
-    & strong {
+    strong {
         display: inline-flex;
         align-items: center;
         gap: var(--size-xs);
@@ -100,7 +74,7 @@
         text-transform: uppercase;
     }
 
-    & i {
+    i {
         font-size: 1.25rem;
         color: var(--primary-green);
     }

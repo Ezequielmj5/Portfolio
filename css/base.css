@@ -2,11 +2,10 @@
    BASE
    Variables (colores, tamaños, tipografías), reset y estilos de las etiquetas.
    Es el primer archivo que se carga: todos los demás usan estas variables.
-   Las fuentes se cargan desde el <head> de index.html (preconnect + link).
    ========================================================================== */
 
 :root {
-    /* Colors */
+    /* Colores */
     --primary-green: #c6ff33;
     --secondary-purple: #7D39EB;
     --tertiary: #F0E9FF;
@@ -27,43 +26,33 @@
     --accent: var(--primary-green);
     --accent-glow: var(--glow-green);
 
-    /* sizes */
-    /*
-    8 xxs
-    10 xs
-    16 sm
-    32 md
-    64 lg
-    */
-
-    --size-xxs: .5rem;
-    --size-xs: .625rem;
+    /* Tamaños */
+    --size-xxs: 0.5rem;
+    --size-xs: 0.625rem;
     --size-sm: 1rem;
     --size-md: 2rem;
     --size-lg: 4rem;
     --size-button: 2.0625rem;
+    --size-canvas: 90rem; /* ancho máximo del contenido */
 
-    --size-block: 60.25rem;
-    --size-canvas: 90rem;
-
-    /* Margen lateral: 2rem como mínimo y contenido centrado a 90rem como máximo.
-       Así cada sección se centra sola, sin necesitar un <div> contenedor. */
+    /* Margen lateral de cada sección:
+       en pantallas normales son 2rem; en pantallas anchas, lo que sobra a cada
+       lado de 90rem, así el contenido queda centrado. */
     --gutter: max(var(--size-md), (100% - var(--size-canvas)) / 2);
 
-    /* Fonts */
-
+    /* Fuentes: el tamaño crece con la pantalla gracias a clamp(mínimo, ideal, máximo) */
     --font-h1: 400 clamp(2.75rem, 7vw, 6rem)/1 "Bebas Neue", sans-serif;
-    --font-h2: 400 clamp(2.5rem, 5vw, 3.75rem)/1.05 "Bebas Neue", sans-serif;
-    --font-h3: 400 clamp(1.625rem, 2.4vw, 2rem)/1.1 "Bebas Neue", sans-serif;
-    --font-h4: 400 clamp(1rem, 5vw, 1.125rem) "Inter", sans-serif;
+    --font-h2: 400 clamp(2.25rem, 5vw, 4rem)/1.05 "Bebas Neue", sans-serif;
+    --font-h3: 400 clamp(1.5rem, 3vw, 2.25rem)/1.1 "Bebas Neue", sans-serif;
+    --font-h4: 400 1.125rem "Inter", sans-serif;
     --font-p: 400 1rem/1.6 "Inter", sans-serif;
-    --font-link: 500 .9375rem "Inter", sans-serif;
-    --font-mono: 600 .75rem/1.4 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --font-link: 500 0.9375rem "Inter", sans-serif;
+    --font-mono: 600 0.75rem/1.4 ui-monospace, Consolas, monospace;
 }
 
 * {
-    padding: 0;
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
     font-family: "Inter", sans-serif;
 }
@@ -78,7 +67,6 @@ body {
     background-color: var(--color-bg);
     color: var(--color-text);
     font: var(--font-p);
-    -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
@@ -101,49 +89,24 @@ ul, ol {
     list-style: none;
 }
 
-/* Foco visible para quien navega con teclado. */
-:focus-visible {
-    outline: 2px solid var(--primary-green);
-    outline-offset: 3px;
-}
-
-.skip-link {
-    position: absolute;
-    left: var(--size-sm);
-    top: -5rem;
-    z-index: 20;
-    padding: var(--size-xs) var(--size-sm);
-    background-color: var(--primary-green);
-    color: var(--color-dark);
-    font: var(--font-link);
-
-    &:focus {
-        top: var(--size-sm);
-    }
-}
-
 /* Tipografía de títulos y textos */
 
-h1, .heading-h1 {
-    font: var(--font-h1);
+h1, .heading-h1 { 
+    font: var(--font-h1); 
 }
-
 h2, .heading-h2 {
-    font: var(--font-h2);
+    font: var(--font-h2); 
 }
-
 h3, .heading-h3 {
-    font: var(--font-h3);
+    font: var(--font-h3); 
 }
-
 h4, .heading-h4 {
-    font: var(--font-h4);
+    font: var(--font-h4); 
 }
 
 h1, h2, h3 {
-    letter-spacing: .025em;
+    letter-spacing: 0.025em;
     text-transform: uppercase;
-    text-wrap: balance;
 }
 
 p, li, .font-p {
@@ -153,12 +116,13 @@ p, li, .font-p {
 small {
     font: var(--font-mono);
     font-weight: 400;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-dim);
 }
 
-/* Celular y tablet: el margen lateral baja de 2rem a 1rem */
+/* Celular y tablet: el margen lateral baja a 1rem.
+   Los tamaños de letra ya se adaptan solos con clamp(). */
 @media (max-width: 900px) {
     :root {
         --gutter: var(--size-sm);

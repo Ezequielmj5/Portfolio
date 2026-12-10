@@ -9,15 +9,10 @@
     gap: var(--size-lg);
     padding: clamp(3.5rem, 7vw, 6rem) var(--gutter);
     border-bottom: 1px solid var(--color-border);
-}
 
-.section--alt {
-    background-color: var(--color-bg-alt);
-}
-
-/* Sección más angosta (testimonios) */
-.section--narrow {
-    --size-canvas: 64rem;
+    &.section--alt {
+        background-color: var(--color-bg-alt);
+    }
 }
 
 .section__header {
@@ -29,20 +24,22 @@
     padding-bottom: var(--size-md);
     border-bottom: 1px solid var(--color-border);
 
-    & > * {
+    /* Todo va en la primera columna… */
+    > * {
         grid-column: 1;
     }
 
-    & > p:not(.tag) {
-        font-size: clamp(1rem, 1.4vw, 1.125rem);
+    > p:not(.tag) {
+        font-size: 1.125rem;
         color: var(--color-muted);
     }
 }
 
+/* …menos la nota, que va abajo a la derecha */
 .section__note {
     grid-column: 2;
     grid-row: 3;
-    padding: .375rem .75rem;
+    padding: 0.375rem 0.75rem;
     background-color: var(--color-bg);
     border: 1px solid var(--color-border);
 }
@@ -52,23 +49,22 @@
     justify-content: center;
 }
 
-/* Rejillas que se adaptan solas: tantas columnas como quepan. */
 .grid {
     display: grid;
     gap: var(--size-md);
-
-    &.grid--four {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    &.grid--two {
-        grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
-    }
 }
 
-/* Pantallas medianas: las rejillas de 4 pasan a 2 columnas para que no quede una tarjeta suelta */
+.grid--four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid--two {
+    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+}
+
+/* Pantallas medianas: las rejillas de 4 pasan a 2 columnas */
 @media (max-width: 1180px) {
-    .grid.grid--four {
+    .grid--four {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -92,11 +88,15 @@
     .section__more .btn {
         flex: 1 1 100%;
     }
+
+    .grid--two {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Celular: una sola columna */
 @media (max-width: 560px) {
-    .grid.grid--four {
+    .grid--four {
         grid-template-columns: 1fr;
     }
 }

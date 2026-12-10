@@ -17,61 +17,50 @@
     gap: var(--size-sm);
     justify-items: start;
 
-    & img {
+    img {
         width: 9rem;
     }
 
-    & p {
+    p {
         max-width: 24rem;
-        font-size: .875rem;
+        font-size: 0.875rem;
     }
 
-    & .footer__locations {
+    .footer__locations {
         font: var(--font-mono);
         font-weight: 400;
     }
 
-    & strong {
+    strong {
         display: block;
         font: inherit;
         font-weight: 700;
-        letter-spacing: .08em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--primary-green);
     }
 }
 
 .footer__nav {
-    & h2 {
+    h2 {
         margin-bottom: var(--size-sm);
         font-size: 1.25rem;
         color: var(--color-text);
     }
 
-    /* Numeración 01 //, 02 // … generada con un contador */
-    & ol {
+    ol {
         display: grid;
         gap: var(--size-xxs);
-        counter-reset: route;
     }
 
-    & li {
+    li {
         font: var(--font-mono);
         font-weight: 400;
-        letter-spacing: .08em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        counter-increment: route;
     }
 
-    & li::before {
-        content: "0" counter(route) " // ";
-    }
-
-    & a {
-        transition: color 200ms;
-    }
-
-    & a:hover {
+    a:hover {
         color: var(--primary-green);
     }
 }
@@ -89,9 +78,8 @@
     gap: var(--size-xxs);
     font: var(--font-mono);
     font-weight: 400;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    transition: color 200ms;
 
     &:hover {
         color: var(--primary-green);

@@ -8,7 +8,8 @@
     align-items: center;
     column-gap: var(--size-lg);
 
-    & .section__header {
+    /* La cabecera ocupa las dos columnas */
+    .section__header {
         grid-column: 1 / -1;
     }
 }
@@ -18,17 +19,17 @@
     gap: var(--size-sm);
     justify-items: start;
 
-    & h3 {
-        font-size: clamp(1.75rem, 3vw, 2.25rem);
+    h3 {
+        font-size: 2.25rem;
     }
 
-    & > p {
+    > p {
         font-size: 1.0625rem;
         color: var(--color-muted);
     }
 
-    & > .about__small {
-        font-size: .875rem;
+    > .about__small {
+        font-size: 0.875rem;
         color: var(--color-dim);
     }
 }
@@ -38,37 +39,43 @@
     grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
     gap: var(--size-sm);
     width: 100%;
-    margin-block: var(--size-sm);
+    margin: var(--size-sm) 0;
 
-    & li {
+    li {
         display: grid;
-        gap: .25rem;
+        gap: 0.25rem;
         padding: 1.25rem;
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
-        transition: border-color 300ms;
+
+        &:nth-child(2) {
+            --accent: var(--secondary-purple);
+        }
+
+        &:nth-child(3) {
+            --accent: white;
+        }
     }
 
-    & li:hover {
-        border-color: var(--accent);
-    }
-
-    & li:nth-child(2) {
-        --accent: var(--secondary-purple);
-    }
-
-    & li:nth-child(3) {
-        --accent: white;
-    }
-
-    & strong {
+    strong {
         font: 400 3rem/1 "Bebas Neue", sans-serif;
         color: var(--accent);
     }
 
-    & p {
+    p {
         font: var(--font-mono);
         font-weight: 400;
         color: var(--color-muted);
+    }
+}
+
+/* Celular y tablet: una sola columna */
+@media (max-width: 900px) {
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
     }
 }

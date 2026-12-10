@@ -2,7 +2,7 @@
    BOTONES
    .btn es la base; se combina con una clase de color (.btn-green, .btn-purple,
    .btn-blackest__green, .btn-second-purple) y, si hace falta, una de tamaño
-   (.btn--lg, .btn--xl).
+   (.btn--lg, .btn--xl). Las variantes van anidadas dentro de .btn con &.
    ========================================================================== */
 
 .btn {
@@ -12,43 +12,32 @@
     padding: var(--size-sm) var(--size-button);
     border: 1px solid transparent;
     gap: var(--size-xxs);
-
     font-family: "Bebas Neue", sans-serif;
-    font-size: 1.25rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
     font-weight: 400;
     line-height: 1.1;
     text-align: center;
     text-transform: uppercase;
     letter-spacing: 0.07rem;
     color: var(--color-dark);
-    transition: background-color 300ms, color 300ms, border-color 300ms, box-shadow 300ms, transform 300ms;
-
-    &:active {
-        transform: scale(.97);
-    }
-
-    /* La flecha se desliza al pasar el cursor */
-    & i {
-        transition: transform 300ms;
-    }
-
-    &:hover i[class*="right"] {
-        transform: translateX(.3rem);
-    }
 
     &.btn--lg {
-        font-size: 1.5rem;
+        font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+        transition: 300ms;
     }
 
     &.btn--xl {
         padding: 1.25rem 2.5rem;
         font-size: clamp(1.5rem, 3vw, 1.875rem);
+        transition: 300ms;
     }
 
     &.btn-purple {
         background-color: var(--color-surface);
         border: 1px solid var(--secondary-purple);
         color: white;
+        box-shadow: var(--secondary-purple);
+        transition: 300ms;
 
         &:hover {
             background-color: var(--secondary-purple);
@@ -58,10 +47,10 @@
     &.btn-green {
         background-color: var(--primary-green);
         box-shadow: 0 0 22px var(--glow-green);
-
+        transition: 300ms;
+        box-shadow: white;
         &:hover {
             background-color: white;
-            box-shadow: 0 0 28px rgba(255, 255, 255, 0.5);
         }
     }
 
@@ -69,7 +58,7 @@
         background-color: var(--color-dark);
         color: var(--primary-green);
         border: 2px solid var(--primary-green);
-        box-shadow: 0 0 20px rgba(198, 255, 51, 0.25);
+        transition: 300ms;
 
         &:hover {
             background-color: var(--primary-green);
@@ -81,7 +70,7 @@
         background-color: var(--secondary-purple);
         border: 2px solid var(--secondary-purple);
         color: white;
-        box-shadow: 0 0 25px rgba(125, 57, 235, 0.4);
+        transition: 300ms;
 
         &:hover {
             background-color: var(--primary-green);

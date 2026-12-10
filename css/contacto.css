@@ -1,45 +1,25 @@
 /* ==========================================================================
    CONTACTO
-   Llamado a la acción final. La caja con borde verde es un ::before de la
-   sección, no un elemento extra en el HTML.
+   Llamado a la acción final dentro de una caja con borde verde.
    ========================================================================== */
 
 .contact {
-    position: relative;
     display: grid;
     justify-items: center;
     gap: var(--size-md);
-    padding: calc(var(--size-lg) * 2) max(calc(var(--size-md) * 2), (100% - 52rem) / 2);
+    margin: 3rem var(--gutter);
+    padding: 4rem var(--size-md);
     text-align: center;
-    background: linear-gradient(to right, rgba(125, 57, 235, 0.3), transparent, rgba(198, 255, 51, 0.18)) var(--color-bg);
-    overflow: hidden;
+    background-color: var(--color-bg-alt);
+    border: 2px solid var(--primary-green);
+    box-shadow: 0 0 50px rgba(198, 255, 51, 0.25);
 
-    &::before {
-        content: "";
-        position: absolute;
-        inset: var(--size-lg) max(var(--size-sm), (100% - 64rem) / 2);
-        border: 2px solid var(--primary-green);
-        box-shadow: 0 0 50px rgba(198, 255, 51, 0.25);
-        /* Fondo de la caja + un cuadradito verde en cada esquina */
-        background:
-            linear-gradient(var(--primary-green), var(--primary-green)) top left / 1rem 1rem no-repeat,
-            linear-gradient(var(--primary-green), var(--primary-green)) top right / 1rem 1rem no-repeat,
-            linear-gradient(var(--primary-green), var(--primary-green)) bottom left / 1rem 1rem no-repeat,
-            linear-gradient(var(--primary-green), var(--primary-green)) bottom right / 1rem 1rem no-repeat,
-            linear-gradient(to bottom right, var(--color-bg-alt), rgba(125, 57, 235, 0.2), var(--color-bg));
-    }
-
-    & > * {
-        position: relative;
-    }
-
-    & .tag {
-        justify-self: center;
+    .tag {
         background-color: var(--color-bg);
     }
 
-    & h2 {
-        font-size: clamp(2.25rem, 6vw, 4.5rem);
+    h2 {
+        font-size: 3rem;
     }
 }
 
@@ -54,7 +34,8 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--size-sm);
-    width: min(100%, 36rem);
+    width: 36rem;
+    max-width: 100%;
     padding-top: var(--size-md);
     border-top: 1px solid var(--color-border);
     font-style: normal;
@@ -69,11 +50,9 @@
     border: 1px solid var(--primary-green);
     font: var(--font-mono);
     text-transform: uppercase;
-    transition: background-color 200ms, color 200ms;
 
-    & i {
+    i {
         color: var(--primary-green);
-        transition: color 200ms;
     }
 
     &:hover,
@@ -83,13 +62,14 @@
     }
 }
 
-/* Celular y tablet: menos margen y la caja más pegada a los bordes */
+/* Celular y tablet: menos espacio y caja más pegada a los bordes */
 @media (max-width: 900px) {
     .contact {
-        padding-inline: var(--size-md);
+        margin: 2rem 1rem;
+        padding: 3rem 1rem;
     }
 
-    .contact::before {
-        inset: var(--size-md) var(--size-xs);
+    .contact h2 {
+        font-size: 2rem;
     }
 }
