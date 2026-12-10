@@ -121,6 +121,8 @@ small {
     color: var(--color-dim);
 }
 
+
+
 /* Celular y tablet: el margen lateral baja a 1rem.
    Los tamaños de letra ya se adaptan solos con clamp(). */
 @media (max-width: 900px) {
