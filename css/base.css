@@ -57,12 +57,6 @@
     font-family: "Inter", sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
-    /* Que el header fijo no tape el título al saltar a una sección. */
-    scroll-padding-top: 5rem;
-}
-
 body {
     background-color: var(--color-bg);
     color: var(--color-text);
